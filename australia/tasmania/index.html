@@ -184,7 +184,7 @@ table.tasks { min-width: 40rem; }  /* on a phone the verdict table scrolls sidew
     <p class="eyebrow">Method and limits</p><h2>How we checked</h2>
     <ul class="tight">
       <li>Reference: the daily records of the Bureau of Meteorology, with each day counted the way the service counts it (rain and daily lows over the 24 hours to 9 a.m. local time, daily highs over the 24 hours from 9 a.m.). Every source is rebuilt into the same days.</li>
-      <li>Each source is read at the nearest grid point over land: the raw grid value, without interpolation and without height adjustment. Open-Meteo's own API adjusts temperature for height by default, so downloads from there differ. All sources are compared on the same days, 2017–2024; ECMWF IFS is Open-Meteo's archive of the 9 km forecast model, which starts in 2017.</li>
+      <li>Each source is read at the nearest grid point over land: the raw grid value, without interpolation and without height adjustment. Open-Meteo's own API adjusts temperature for height by default, so downloads from there differ. At Flinders Island Airport and King Island Airport, ERA5 is read at a grid point in the sea, as no land point lies nearby. All sources are compared on the same days, 2017–2024; ECMWF IFS is Open-Meteo's archive of the 9 km forecast model, which starts in 2017.</li>
       <li>Many of these stations send their readings to the forecast centers, and ERA5 and the ECMWF forecasts use them. NASA POWER rain is corrected with gauge data. In a field between stations, errors may be larger.</li>
       <li>Full method, maps and the farm-task tables for the whole edition: <a href="https://sazonov-p.github.io/free-weather-data-scorecard/australia/">Australian edition</a>.</li>
     </ul>

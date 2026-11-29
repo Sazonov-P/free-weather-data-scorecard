@@ -313,7 +313,7 @@ footer .col { border-top: 1px solid var(--rule); padding-top: 1rem; display: gri
     <nav class="editions" aria-label="Edition"><a href="https://sazonov-p.github.io/free-weather-data-scorecard/"><span class="wide">United States</span><span class="narrow">US</span></a><a href="https://sazonov-p.github.io/free-weather-data-scorecard/europe/">Europe</a><a href="https://sazonov-p.github.io/free-weather-data-scorecard/uk/" aria-current="page">UK</a><a href="https://sazonov-p.github.io/free-weather-data-scorecard/canada/">Canada</a><a href="https://sazonov-p.github.io/free-weather-data-scorecard/australia/">Australia</a></nav>
     <p class="eyebrow">Accuracy check · 67 weather stations across the UK · 2017–2024</p>
     <h1>Which free weather data can you trust in the UK?</h1>
-    <p class="dek">We compared four free global data sets of past weather (ERA5, ERA5-Land, ECMWF IFS and NASA POWER) with measurements at Met Office stations in England, Scotland, Wales and Northern Ireland. The Met Office counts its weather day from 9:00 to 9:00 UTC (GMT), so we rebuilt each data set's daily values over the same hours. We also checked which farm tasks free data can handle <a href="#station">in place of a station of your own</a>.</p>
+    <p class="dek">No single source is clearly ahead. ERA5 and ECMWF IFS share the lead on temperature; for rain, NASA POWER won the most stations but ERA5 had the lower typical error. We compared four free global data sets of past weather (ERA5, ERA5-Land, ECMWF IFS and NASA POWER) with measurements at Met Office stations in England, Scotland, Wales and Northern Ireland. The Met Office counts its weather day from 9:00 to 9:00 UTC (GMT), so we rebuilt each data set's daily values over the same hours. We also checked which farm tasks free data can handle <a href="#station">in place of a station of your own</a>.</p>
     <p class="byline">By <a href="https://www.linkedin.com/in/sazonov-pavel/" rel="author noopener" target="_blank">Pavel Sazonov</a> · November 2026</p>
     <div class="board">
       <div role="table" aria-label="Leading free global source by variable, UK, with the runner-up">
@@ -322,7 +322,7 @@ footer .col { border-top: 1px solid var(--rule); padding-top: 1rem; display: gri
         <div class="board-row" role="row"><span class="b-var" role="rowheader">Min temp</span><span class="b-src" role="cell" data-flap>ERA5</span><span class="b-won" role="cell"><span data-flap>48%</span><small> of stations</small></span><span class="b-err" role="cell"><small>error </small><span data-flap>1.02 °C</span></span><span class="b-next" role="cell">Next: ECMWF IFS, 43% of stations, error 0.99 °C</span></div>
         <div class="board-row" role="row"><span class="b-var" role="rowheader">Weekly rain</span><span class="b-src" role="cell" data-flap>NASA POWER</span><span class="b-won" role="cell"><span data-flap>37%</span><small> of stations</small></span><span class="b-err" role="cell"><small>error </small><span data-flap>6.3 mm</span></span><span class="b-next" role="cell">Next: ERA5, 31% of stations, error 5.9 mm · ECMWF IFS, 31% of stations, error 6.5 mm</span></div>
       </div>
-      <p class="board-foot">67 Met Office stations in England, Scotland, Wales and Northern Ireland (65 for temperature), 2017–2024, days when all sources have data. A source wins a station when its error there is the lowest. Typical error is the mean absolute error at the median station: of daily values for temperature, of weekly totals for rain. No source is clearly ahead: in every row, a source listed as Next has the lower typical error.</p>
+      <p class="board-foot">67 Met Office stations in England, Scotland, Wales and Northern Ireland (65 for temperature), 2017–2024, days when all sources have data. A source wins a station when its error there is the lowest. Typical error is the mean absolute error at the median station: of daily values for temperature, of weekly totals for rain. In every row, a source listed as Next has the lower typical error.</p>
     </div>
   </header>
 
@@ -330,7 +330,7 @@ footer .col { border-top: 1px solid var(--rule); padding-top: 1rem; display: gri
     <div class="col">
       <p class="eyebrow">The scorecard</p>
       <h2>ERA5 and ECMWF IFS share the lead on temperature. Rain has no clear winner.</h2>
-      <p class="lede">For each station we compared every source with what the Met Office recorded, day by day for temperature and week by week for rain. A source wins a station when its error there is the lowest.</p>
+      <p class="lede">For each station we compared every source with what the Met Office recorded, day by day for temperature and week by week for rain.</p>
       <p>ERA5 and NASA POWER reconstruct past weather with a weather model and observations. ERA5-Land is a finer version of ERA5 over land. ECMWF IFS is an archive of past forecasts by the European weather centre ECMWF.</p>
       <p>ERA5 and ECMWF IFS won almost the same number of stations: 49% and 46% for the daily high, 48% and 43% for the daily low. Their typical errors are 0.06&nbsp;°C apart for the daily high and 0.03&nbsp;°C for the daily low. For rain, NASA POWER won the most stations, 37%, but ERA5 has the lower typical error: 5.9 mm a week against 6.3 mm.</p>
     </div>
@@ -440,8 +440,8 @@ footer .col { border-top: 1px solid var(--rule); padding-top: 1rem; display: gri
       <p>Part of the gap comes from how daily values are built: a source gives one value per hour, while a station records the true peak and the true low, which often fall between the hours. At German stations, in our <a href="https://sazonov-p.github.io/free-weather-data-scorecard/europe/">European edition</a>, that accounted for about half of ERA5's bias, in the daily high and in the daily low.</p>
     </div>
     <figure class="band">
-      <div class="chart" id="bias-chart" role="img" aria-label="Median bias of daily max and min temperature by source"></div>
-      <figcaption>Median bias (source minus station) of the daily max and the daily min at 65 stations.</figcaption>
+      <div class="chart" id="bias-chart" role="img" aria-label="Average offset of daily max and min temperature by source, at the median station"></div>
+      <figcaption>Average offset (source minus station) of the daily max and the daily min at the median of 65 stations.</figcaption>
     </figure>
   </section>
 
@@ -491,9 +491,9 @@ footer .col { border-top: 1px solid var(--rule); padding-top: 1rem; display: gri
         <li>Only stations that observe around the clock, which we recognise by hourly rain for the whole period: the Met Office's staffed and automatic stations. Volunteer climate stations were left out: the MIDAS guide says a few of them observe at other hours, and the archive files them all at 9:00 UTC.</li>
         <li>Temperature: the highest and lowest value of each 12 hours, ending at 9:00 and 21:00 UTC, joined into a day. Rain: the 12-hour totals of the same stations, or 24 hourly totals where one is missing; MIDAS Open holds almost no daily totals for automatic stations. At 10 stations that have them, for April to September 2020, our totals matched the Met Office's own within 0.2&nbsp;mm on 88% of days at the median station, dry days included; their correlation was 0.994 or higher, and 0.40 at most when shifted by a day. All days run from 9:00 to 9:00 UTC (chart above), and every source's daily values were rebuilt from its hourly values over the same hours, NASA POWER included. The Met Office's readings are taken ten minutes before the hour.</li>
         <li>All of the UK, islands included; stations above 500&nbsp;m, on mountains, were left out, and so would be stations that moved more than 2&nbsp;km or 50&nbsp;m in height (none did). One station per 1° × 0.75° cell: the one with the fewest missing days, with at least 90% of days in 7 of 8 years for every variable. Wales has six stations and Northern Ireland four, so their figures are rough.</li>
+        <li>Each source is read at the nearest grid point over land: the raw grid value, without interpolation and without height adjustment. Open-Meteo's own API adjusts temperature for height by default, so downloads from there differ. All sources are compared on the same days.</li>
         <li>Near the coast the nearest grid point over land can be far away. Fair Isle and the Isles of Scilly count for rain only, because ERA5-Land has no land point near them; there the other sources are read at sea points, and so is ERA5 at Lerwick. At the 16 stations where ERA5's nearest grid point lies in the sea we took the nearest one on land; at 8 of them it is 21 to 54&nbsp;km away.</li>
         <li>ECMWF IFS here is Open-Meteo's archive of the high-resolution forecast. It starts in 2017, which sets the period.</li>
-        <li>Each source is read at the nearest grid point over land: the raw grid value, without interpolation and without height adjustment. Open-Meteo's own API adjusts temperature for height by default, so downloads from there differ. All sources are compared on the same days.</li>
         <li>A grid value describes an area 9 to 50&nbsp;km across, while a station measures one point. Part of every error comes from this mismatch.</li>
         <li>Many of these stations send their readings to the forecast centres, and ERA5 and the ECMWF forecasts use them. NASA POWER's rain is MERRA-2's, corrected with gauge data, but the correction fades out between 42.5° and 62.5° north, so the UK gets only part of it. In a field between stations, errors may be larger.</li>
         <li>Rain gauges here tip in steps of 0.2&nbsp;mm and catch too little in strong wind, snow above all, so part of the rain error, and of the 3% to 16% by which the sources exceed the gauges over the year, comes from the gauges.</li>
@@ -510,7 +510,7 @@ footer .col { border-top: 1px solid var(--rule); padding-top: 1rem; display: gri
         <li>ERA5, ERA5-Land: contains modified Copernicus Climate Change Service information 2026. Neither the European Commission nor ECMWF is responsible for any use that may be made of the Copernicus information or data it contains. ECMWF IFS: © ECMWF, <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener" target="_blank">CC BY 4.0</a>. Weather data by <a href="https://open-meteo.com/" rel="noopener" target="_blank">Open-Meteo.com</a> (<a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener" target="_blank">CC BY 4.0</a>), aggregated to daily values.</li>
         <li>NASA POWER: the POWER Project is funded through the NASA Applied Sciences Program within the Earth Science Division of the Science Mission Directorate.</li>
         <li>Boundaries of the UK's nations: Natural Earth, public domain.</li>
-        <li>No endorsement by the Met Office, CEDA, ECMWF or NASA is implied. Our derived values are not the original data.</li>
+        <li>No endorsement by the Met Office, CEDA, ECMWF, NASA or Open-Meteo is implied. Our derived values are not the original data.</li>
       </ul>
     </div>
   </section>
@@ -690,7 +690,7 @@ function renderBias() {
     width, height,
     marginLeft: narrow ? 88 : 104, marginRight: narrow ? 44 : 56, marginTop, marginBottom,
     style: plotStyle(narrow ? "11px" : "12px"),
-    x: { domain: [-lim, lim], grid: true, label: "Bias, °C (source minus station) →", tickFormat: (d) => (d > 0 ? `+${d}` : `${d}`) },
+    x: { domain: [-lim, lim], grid: true, label: "Average offset, °C (source minus station) →", tickFormat: (d) => (d > 0 ? `+${d}` : `${d}`) },
     y: { domain: ORDER.map(srcName), label: null, padding: 0.1 },
     marks: [
       ...part("Daily max", { insetTop: 3, insetBottom: half + 1 }),
@@ -712,7 +712,11 @@ function renderCompare() {
   const body = vars.map(([v, label, key, unit, d]) => `<tr><td>${label}</td>${regions.map(([, rows]) => {
     const b = lead(rows, v);
     const next = d3.max(rows.filter((r) => r !== b), (r) => r[`${v}_wins`] ?? 0);
-    return `<td><span class="pick"><span class="swatch" style="background:${srcColor(b.source)}"></span>${srcName(b.source)}</span><span class="err">${pct(b[`${v}_wins`])} of stations<br>next&nbsp;${pct(next)}<br>error&nbsp;${fmt(b[key], d)}&nbsp;${unit}</span></td>`;
+    // the runner-up by name, as on the board above ("next 46%" alone did not say whose share it was)
+    const who = rows.filter((r) => r !== b && (r[`${v}_wins`] ?? 0) === next).map((r) => srcName(r.source).replace(/ /g, "&nbsp;"));
+    const names = who.length > 1 ? `${who.slice(0, -1).join(", ")} and ${who[who.length - 1]}` : who[0];
+    const second = next > 0 ? `next: ${names}, ${pct(next)}${who.length > 1 ? " each" : ""}` : "no other source won a station";
+    return `<td><span class="pick"><span class="swatch" style="background:${srcColor(b.source)}"></span>${srcName(b.source)}</span><span class="err">${pct(b[`${v}_wins`])} of stations<br>${second}<br>error&nbsp;${fmt(b[key], d)}&nbsp;${unit}</span></td>`;
   }).join("")}</tr>`).join("");
   document.getElementById("compare-table").innerHTML = head + `<tbody>${body}</tbody>`;
 }

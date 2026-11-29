@@ -442,8 +442,8 @@ footer .col { border-top: 1px solid var(--rule); padding-top: 1rem; display: gri
       <p>Part of the gap comes from how daily values are built. A source gives one value per hour, while the station records the true peak and the true low, which often fall between the hours. At 79 German stations, the highest of the station's own 24 hourly readings was on average 0.43 °C below its daily maximum, and the lowest was 0.35 °C above its daily minimum. That is 55% of ERA5's daytime bias in Germany and 48% of its nighttime bias, and it affects every hourly source the same way.</p>
     </div>
     <figure class="band">
-      <div class="chart" id="bias-chart" role="img" aria-label="Median bias of daily max and min temperature by source"></div>
-      <figcaption>Median bias (source minus station) of the daily max and the daily min at 259 stations.</figcaption>
+      <div class="chart" id="bias-chart" role="img" aria-label="Average offset of daily max and min temperature by source, at the median station"></div>
+      <figcaption>Average offset (source minus station) of the daily max and the daily min at the median of 259 stations.</figcaption>
     </figure>
   </section>
 
@@ -505,7 +505,7 @@ footer .col { border-top: 1px solid var(--rule); padding-top: 1rem; display: gri
         <li>Each service closes its day at its own hours (chart above). Every source's daily values were rebuilt from its hourly values over the same hours, NASA POWER included. German stations count only if their metadata show these hours for the whole period. MeteoSwiss also publishes 6:00 to 6:00 UTC totals; we used its midnight-to-midnight series (rka150d0).</li>
         <li>One station per French département and per 1° × 0.75° cell in the other countries: the most complete one, with at least 90% of days in 7 of 8 years for every variable. Stations that moved more than 2 km or 50 m in height during the period were left out; in Austria a move starts a new station record, so we used single-site records only. Outside Germany and France only stations at or below 1,000 m count, and in the Netherlands none of the stations at sea.</li>
         <li>ECMWF IFS here is Open-Meteo's archive of the high-resolution forecast. It starts in 2017, which sets the period.</li>
-        <li>Each source is read at the nearest grid point over land: the raw grid value, without interpolation and without height adjustment. Open-Meteo's own API adjusts temperature for height by default, so downloads from there differ. All sources are compared on the same days. Helgoland and Anholt have no land point nearby in ERA5-Land, so they count for rain only.</li>
+        <li>Each source is read at the nearest grid point over land: the raw grid value, without interpolation and without height adjustment. Open-Meteo's own API adjusts temperature for height by default, so downloads from there differ. At Anholt Havn, ERA5 and ECMWF IFS are read at a grid point in the sea, as no land point lies nearby; at Hammer Odde Fyr and Nexø Vest, ERA5 is; at Helgoland, ERA5, ECMWF IFS and NASA POWER are; at Hoorn Terschelling, ECMWF IFS is. All sources are compared on the same days. Helgoland and Anholt have no land point nearby in ERA5-Land, so they count for rain only.</li>
         <li>A grid value describes an area 9 to 50 km across, while a station measures one point. Part of every error comes from this mismatch, for every source alike.</li>
         <li>Many of these stations send their readings to the forecast centers, and ERA5 and the ECMWF forecasts use them. NASA POWER's rain is MERRA-2's, corrected with gauge data, but the correction fades out between 42.5° and 62.5° north, so most of these stations get only part of it. In a field between stations, errors may be larger.</li>
         <li>Seven countries and eight years. Mountain summits, the Mediterranean coast and southern Europe are covered by few stations or none.</li>
@@ -522,7 +522,7 @@ footer .col { border-top: 1px solid var(--rule); padding-top: 1rem; display: gri
         <li>ERA5, ERA5-Land: contains modified Copernicus Climate Change Service information 2026. Neither the European Commission nor ECMWF is responsible for any use that may be made of the Copernicus information or data it contains. ECMWF IFS: © ECMWF, <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener" target="_blank">CC BY 4.0</a>. Weather data by <a href="https://open-meteo.com/" rel="noopener" target="_blank">Open-Meteo.com</a> (<a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener" target="_blank">CC BY 4.0</a>), aggregated to daily values.</li>
         <li>NASA POWER: the POWER Project is funded through the NASA Applied Sciences Program within the Earth Science Division of the Science Mission Directorate.</li>
         <li>Country boundaries: Natural Earth, via world-atlas (ISC).</li>
-        <li>No endorsement by DWD, Météo-France, GeoSphere Austria, MeteoSwiss, ČHMÚ, DMI, KNMI, ECMWF or NASA is implied. Our derived values are not the original data.</li>
+        <li>No endorsement by DWD, Météo-France, GeoSphere Austria, MeteoSwiss, ČHMÚ, DMI, KNMI, ECMWF, NASA or Open-Meteo is implied. Our derived values are not the original data.</li>
       </ul>
     </div>
   </section>
@@ -753,7 +753,7 @@ function renderBias() {
     width, height,
     marginLeft: narrow ? 88 : 104, marginRight: narrow ? 44 : 56, marginTop, marginBottom,
     style: plotStyle(narrow ? "11px" : "12px"),
-    x: { domain: [-lim, lim], grid: true, label: "Bias, °C (source minus station) →", tickFormat: (d) => (d > 0 ? `+${d}` : `${d}`) },
+    x: { domain: [-lim, lim], grid: true, label: "Average offset, °C (source minus station) →", tickFormat: (d) => (d > 0 ? `+${d}` : `${d}`) },
     y: { domain: ORDER.map(srcName), label: null, padding: 0.1 },
     marks: [
       ...part("Daily max", { insetTop: 3, insetBottom: half + 1 }),

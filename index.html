@@ -411,8 +411,8 @@ footer .col { border-top: 1px solid var(--rule); padding-top: 1rem; display: gri
       <p>At the typical station, every source underestimates the daily high and overestimates the daily low. The nighttime error matters most for frost: a source that is 1.1 °C too warm at dawn misses frosts that the field gets. The gap is largest at rural reference stations, which cool faster at night than airports.</p>
     </div>
     <figure class="band">
-      <div class="chart" id="bias-chart" role="img" aria-label="Median bias of daily max and min temperature by source"></div>
-      <figcaption>Median bias (source minus station) of the daily max and the daily min, 172 stations.</figcaption>
+      <div class="chart" id="bias-chart" role="img" aria-label="Average offset of daily max and min temperature by source, at the median station"></div>
+      <figcaption>Average offset (source minus station) of the daily max and the daily min at the median of 172 stations.</figcaption>
     </figure>
   </section>
 
@@ -509,7 +509,7 @@ footer .col { border-top: 1px solid var(--rule); padding-top: 1rem; display: gri
         <li>NASA POWER: the POWER Project is funded through the NASA Applied Sciences Program within the Earth Science Division of the Science Mission Directorate.</li>
         <li>nClimGrid-Daily: NOAA NCEI (Durre et al. 2022). gridMET: Abatzoglou (2013), CC0.</li>
         <li>State boundaries: us-atlas (ISC), from U.S. Census Bureau cartographic boundary files.</li>
-        <li>No endorsement by NOAA, NASA, ECMWF or the station networks is implied. Our derived values are not the original data.</li>
+        <li>No endorsement by NOAA, NASA, ECMWF, Open-Meteo or the station networks is implied. Our derived values are not the original data.</li>
       </ul>
     </div>
   </section>
@@ -689,7 +689,7 @@ function renderBias() {
     height: 300,
     marginLeft: narrow ? 88 : 104, marginRight: narrow ? 44 : 56, marginTop: 30, marginBottom: 40,
     style: { background: "transparent", color: tok("--ink"), fontFamily: fontData(), fontSize: narrow ? "11px" : "12px" },
-    x: { domain: narrow ? [-2.2, 2] : [-1.2, 2], grid: true, ticks: narrow ? [-2, -1, 0, 1, 2] : undefined, label: "Bias, °C (source minus station) →", tickFormat: (d) => (d > 0 ? `+${d}` : `${d}`) },
+    x: { domain: narrow ? [-2.2, 2] : [-1.2, 2], grid: true, ticks: narrow ? [-2, -1, 0, 1, 2] : undefined, label: "Average offset, °C (source minus station) →", tickFormat: (d) => (d > 0 ? `+${d}` : `${d}`) },
     y: { domain: ORDER.map(srcName), label: null },
     marks: [
       Plot.barX(rows, { x: "bias", y: "source", fill: (d) => color[d.kind], insetTop: 4, insetBottom: 4 }),

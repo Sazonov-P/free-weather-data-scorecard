@@ -428,8 +428,8 @@ footer .col { border-top: 1px solid var(--rule); padding-top: 1rem; display: gri
       <p>At the typical station, ERA5, ERA5-Land and the ECMWF forecasts underestimate the daily high by 1.1 to 1.4 °C, while NASA POWER's daily high is right on average, 0.1 °C off. Every source overestimates the daily low, by 0.9 to 1.6 °C. The nighttime error matters most for frost: a source that is too warm at dawn misses frosts that the field gets. In Europe NASA POWER was the other way round: nights right on average, days too cool.</p>
     </div>
     <figure class="band">
-      <div class="chart" id="bias-chart" role="img" aria-label="Median bias of daily max and min temperature by source"></div>
-      <figcaption>Median bias (source minus station) of the daily max and the daily min at 251 stations.</figcaption>
+      <div class="chart" id="bias-chart" role="img" aria-label="Average offset of daily max and min temperature by source, at the median station"></div>
+      <figcaption>Average offset (source minus station) of the daily max and the daily min at the median of 251 stations.</figcaption>
     </figure>
   </section>
 
@@ -479,7 +479,7 @@ footer .col { border-top: 1px solid var(--rule); padding-top: 1rem; display: gri
         <li>All states and the Northern Territory, mainland and Tasmania. One station per 1° × 0.75° cell: the most complete one, with at least 90% of days in 7 of 8 years for every variable.</li>
         <li>Two seasons. Winter crops: April to October, at the 153 stations with at least 150 mm of rain from April to October on average and a coldest month below 18 °C, by their own records; degree days from 0 °C, frost window from August to November. The rule sorts stations by climate, not by land use, so it also takes in grazing country in western New South Wales and the subtropical coast of Queensland. Summer crops: October to March at all stations, with the frost window of the northern editions moved by six months.</li>
         <li>ECMWF IFS here is Open-Meteo's archive of the high-resolution forecast. It starts in 2017, which sets the period.</li>
-        <li>Each source is read at the nearest grid point over land: the raw grid value, without interpolation and without height adjustment. Open-Meteo's own API adjusts temperature for height by default, so downloads from there differ. All sources are compared on the same days.</li>
+        <li>Each source is read at the nearest grid point over land: the raw grid value, without interpolation and without height adjustment. Open-Meteo's own API adjusts temperature for height by default, so downloads from there differ. At Flinders Island Airport and King Island Airport, ERA5 is read at a grid point in the sea, as no land point lies nearby; at Norah Head AWS, NASA POWER is. All sources are compared on the same days.</li>
         <li>A grid value describes an area 9 to 50 km across, while a station measures one point. Part of every error comes from this mismatch, for every source alike.</li>
         <li>Many of these stations send their readings to the forecast centers, and ERA5 and the ECMWF forecasts use them. NASA POWER rain is corrected with gauge data. In a field between stations, errors may be larger.</li>
       </ul>
@@ -495,7 +495,7 @@ footer .col { border-top: 1px solid var(--rule); padding-top: 1rem; display: gri
         <li>ERA5, ERA5-Land: contains modified Copernicus Climate Change Service information 2026. Neither the European Commission nor ECMWF is responsible for any use that may be made of the Copernicus information or data it contains. ECMWF IFS: © ECMWF, <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener" target="_blank">CC BY 4.0</a>. Weather data by <a href="https://open-meteo.com/" rel="noopener" target="_blank">Open-Meteo.com</a> (<a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener" target="_blank">CC BY 4.0</a>), aggregated to daily values.</li>
         <li>NASA POWER: the POWER Project is funded through the NASA Applied Sciences Program within the Earth Science Division of the Science Mission Directorate.</li>
         <li>State boundaries: Natural Earth, public domain.</li>
-        <li>No endorsement by the Bureau of Meteorology, the Queensland Government, ECMWF or NASA is implied. Our derived values are not the original data.</li>
+        <li>No endorsement by the Bureau of Meteorology, the Queensland Government, ECMWF, NASA or Open-Meteo is implied. Our derived values are not the original data.</li>
       </ul>
     </div>
   </section>
@@ -656,7 +656,7 @@ function renderBias() {
     width, height,
     marginLeft: narrow ? 88 : 104, marginRight: narrow ? 44 : 56, marginTop, marginBottom,
     style: plotStyle(narrow ? "11px" : "12px"),
-    x: { domain: [-lim, lim], grid: true, label: "Bias, °C (source minus station) →", tickFormat: (d) => (d > 0 ? `+${d}` : `${d}`) },
+    x: { domain: [-lim, lim], grid: true, label: "Average offset, °C (source minus station) →", tickFormat: (d) => (d > 0 ? `+${d}` : `${d}`) },
     y: { domain: ORDER.map(srcName), label: null, padding: 0.1 },
     marks: [
       ...part("Daily max", { insetTop: 3, insetBottom: half + 1 }),

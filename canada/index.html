@@ -424,8 +424,8 @@ footer .col { border-top: 1px solid var(--rule); padding-top: 1rem; display: gri
       <p>At the typical station, every source underestimates the daily high, by 0.4 to 0.8 °C, and overestimates the daily low, by 1.1 to 2.2 °C. ERA5-Land is the warmest at night, 2.2 °C too warm. The nighttime error matters most for frost: a source that is too warm at dawn misses frosts that the field gets. The same pattern showed up in the US and the UK, and for three of the four sources in Europe and Australia.</p>
     </div>
     <figure class="band">
-      <div class="chart" id="bias-chart" role="img" aria-label="Median bias of daily max and min temperature by source"></div>
-      <figcaption>Median bias (source minus station) of the daily max and the daily min at 122 stations.</figcaption>
+      <div class="chart" id="bias-chart" role="img" aria-label="Average offset of daily max and min temperature by source, at the median station"></div>
+      <figcaption>Average offset (source minus station) of the daily max and the daily min at the median of 122 stations.</figcaption>
     </figure>
   </section>
 
@@ -491,7 +491,7 @@ footer .col { border-top: 1px solid var(--rule); padding-top: 1rem; display: gri
         <li>ERA5, ERA5-Land: contains modified Copernicus Climate Change Service information 2026. Neither the European Commission nor ECMWF is responsible for any use that may be made of the Copernicus information or data it contains. ECMWF IFS: © ECMWF, <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener" target="_blank">CC BY 4.0</a>. Weather data by <a href="https://open-meteo.com/" rel="noopener" target="_blank">Open-Meteo.com</a> (<a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener" target="_blank">CC BY 4.0</a>), aggregated to daily values.</li>
         <li>NASA POWER: the POWER Project is funded through the NASA Applied Sciences Program within the Earth Science Division of the Science Mission Directorate.</li>
         <li>Province and state boundaries: Natural Earth, public domain.</li>
-        <li>No endorsement by Environment and Climate Change Canada, ECMWF or NASA is implied. Our derived values are not the original data.</li>
+        <li>No endorsement by Environment and Climate Change Canada, ECMWF, NASA or Open-Meteo is implied. Our derived values are not the original data.</li>
       </ul>
     </div>
   </section>
@@ -651,7 +651,7 @@ function renderBias() {
     width, height,
     marginLeft: narrow ? 88 : 104, marginRight: narrow ? 44 : 56, marginTop, marginBottom,
     style: plotStyle(narrow ? "11px" : "12px"),
-    x: { domain: [-lim, lim], grid: true, label: "Bias, °C (source minus station) →", tickFormat: (d) => (d > 0 ? `+${d}` : `${d}`) },
+    x: { domain: [-lim, lim], grid: true, label: "Average offset, °C (source minus station) →", tickFormat: (d) => (d > 0 ? `+${d}` : `${d}`) },
     y: { domain: ORDER.map(srcName), label: null, padding: 0.1 },
     marks: [
       ...part("Daily max", { insetTop: 3, insetBottom: half + 1 }),
