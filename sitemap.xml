@@ -2,23 +2,23 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://sazonov-p.github.io/free-weather-data-scorecard/</loc>
-    <lastmod>2026-11-28</lastmod>
+    <lastmod>2026-11-29</lastmod>
   </url>
   <url>
     <loc>https://sazonov-p.github.io/free-weather-data-scorecard/europe/</loc>
-    <lastmod>2026-11-28</lastmod>
+    <lastmod>2026-11-29</lastmod>
   </url>
   <url>
     <loc>https://sazonov-p.github.io/free-weather-data-scorecard/uk/</loc>
-    <lastmod>2026-11-28</lastmod>
+    <lastmod>2026-11-29</lastmod>
   </url>
   <url>
     <loc>https://sazonov-p.github.io/free-weather-data-scorecard/canada/</loc>
-    <lastmod>2026-11-28</lastmod>
+    <lastmod>2026-11-29</lastmod>
   </url>
   <url>
     <loc>https://sazonov-p.github.io/free-weather-data-scorecard/australia/</loc>
-    <lastmod>2026-11-28</lastmod>
+    <lastmod>2026-11-29</lastmod>
   </url>
   <url>
     <loc>https://sazonov-p.github.io/free-weather-data-scorecard/us/california/</loc>
@@ -89,6 +89,14 @@
     <lastmod>2026-11-28</lastmod>
   </url>
   <url>
+    <loc>https://sazonov-p.github.io/free-weather-data-scorecard/uk/england/</loc>
+    <lastmod>2026-11-29</lastmod>
+  </url>
+  <url>
+    <loc>https://sazonov-p.github.io/free-weather-data-scorecard/uk/scotland/</loc>
+    <lastmod>2026-11-29</lastmod>
+  </url>
+  <url>
     <loc>https://sazonov-p.github.io/free-weather-data-scorecard/canada/alberta/</loc>
     <lastmod>2026-11-28</lastmod>
   </url>
@@ -138,14 +146,14 @@
   </url>
   <url>
     <loc>https://sazonov-p.github.io/free-weather-data-scorecard/nasa-power-accuracy/</loc>
-    <lastmod>2026-11-28</lastmod>
+    <lastmod>2026-11-29</lastmod>
   </url>
   <url>
     <loc>https://sazonov-p.github.io/free-weather-data-scorecard/era5-accuracy/</loc>
-    <lastmod>2026-11-28</lastmod>
+    <lastmod>2026-11-29</lastmod>
   </url>
   <url>
     <loc>https://sazonov-p.github.io/free-weather-data-scorecard/era5-land-vs-era5/</loc>
-    <lastmod>2026-11-28</lastmod>
+    <lastmod>2026-11-29</lastmod>
   </url>
 </urlset>
